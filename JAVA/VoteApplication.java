@@ -8,21 +8,32 @@ public class VoteApplication{
 	public static ArrayList<Integer> voterCardNumber = new ArrayList<Integer>();
 	public static ArrayList<String> partyName = new ArrayList<String>();
 	public static ArrayList<String> candidatesName = new ArrayList<String>();
+	public static ArrayList<Integer> candidateCardNummber = new ArrayList<Integer>();
 	public static SecureRandom random = new SecureRandom();
+	public static int [] ballotBox = new int [20];
+	public static ArrayList<Integer> voted = new ArrayList<Integer>();	
 
 	public static void main (String [] args){
-		while(true){
+		int userInput = 12;
+		while(userInput != 0){;
 			System.out.println(display());
 			System.out.println("Choose From The Above Options");
-			int userInput = getNumberInput();
+			userInput = getNumberInput();
 			switch(userInput){
 			case 1 : registerCandidate();
 			break;
 			case 2 : registerVoters();
 			break;
-			case 0 : break;
+			case 3 : 
+				if(partyName.size()>= 2) displayBallotBox();
+				else System.out.println("registation Still Ongoing");
+			break;
+			case 0 :userInput = 0;
+			break;
 			default : System.out.println("Invalid Input");
 				}
+				System.out.println("Enter 00 to go Back to main Menu");
+				int input = getNumberInput();
 			}
 
 		}
@@ -90,7 +101,7 @@ public class VoteApplication{
 		System.out.println("Enter Your age");
 		int age = getNumberInput();
 		String result = "null";
-		if(age >= expected){
+		if(age > expected){
 			votersAge.add(age);
 			result = "Your Are Elligible To Vote";
 			}
@@ -137,11 +148,14 @@ public class VoteApplication{
 		System.out.println("Enter Your Svc Number");
 		int svc = getNumberInput();
 		boolean result = false;
-		if(svc >= 9000 && svc <= 40000) result = true;
+		if(svc >= 9000 && svc <= 40000 && (!candidateCardNummber.contains(svc))){
+			result = true;
+			candidateCardNummber.add(svc);
+				}
 		return result;
 		}
 	public static void registerVoters(){
-		String checKfeedbackAge = checkage(18);
+		String checKfeedbackAge = checkage(17);
 		if(checKfeedbackAge.equalsIgnoreCase("Your Are Elligible To Vote")){
 				String chekFeedbackNationality = validateNationality(nationality);
 				if(chekFeedbackNationality .equalsIgnoreCase("You Can Vote")){
@@ -149,7 +163,7 @@ public class VoteApplication{
 					int svc = validateAddVoterNo();
 					System.out.println("Your Svc Is " +svc );
 					}else System.out.println("Inelligible To Vote");
-			}else System.out.println("Inelligible To Vote");
+			}else System.out.println(checKfeedbackAge);
 
 			}
 	public static void registerCandidate(){
@@ -161,19 +175,44 @@ public class VoteApplication{
 						if(chekFeedbackNationality .equalsIgnoreCase("You Can Vote")){
 							String partyNameFeedback = getuserPartyCandidates(partyName);
 								if(partyNameFeedback.equals("Added Succesfuly")){
-									addCandidatesName(candidatesName);
+									addCandidatesName(candidatesName );
 										}
-								}else System.out.println("You Can not apply");
+								else System.out.println(partyNameFeedback);
+								}else System.out.println(chekFeedbackNationality);
 					
-							}else System.out.println("Inelligible To Apply");
-			}else System.out.println("Inelligible Apply for post");
+							}else System.out.println("Svc Has Been Allocated To Another User");
+			}else System.out.println(checKfeedbackAge);
 
 			}
 	public static String display(){
-		String display = "Welcome to Inec Portal.Wherby Fairness Is The Goal\n1.>>>>> To Register Has A Candidate\n2.>>>>> To Register Has A Voter(Get Pvc)\n3.>>>>> Cast Your Vote\n4.>>>>> Check Live Vote\n5.>>>>> Dislpay Winner";
-		return display;
+		String display = """
+					Welcome To Inec Portal.
+				Reform the Nation in. Truth Justice and Equity
+				1.>>> To Register Candidate
+				2.>>> To Get Your Pvc(Register to get Voters)
+				3.>>> Cast Your Vote
+				4.>>>> Election Result
+				0.>>>> To Break 
+			""";
+	return display;
 		}
 		
-	
+	public static void displayBallotBox(){
+		for(int count = 0; count < partyName.size();count++){
+			System.out.print(candidatesName.get(count) + "\t\t\t" );
+			System.out.print(partyName.get(count) + "\t\t\t");
+			System.out.println(ballotBox[count]);
+			System.out.println("\n\n");
+			}
+			System.out.print("Enter Your Svc To Cast Your Vote");
+			int userInput = getNumberInput();
+			if(voterCardNumber.contains(userInput) && (!voted.contains(userInput))){
+					voted.add(userInput);
+			System.out.print("Enter the party You Wish To Vote For");
+			String votes = getStringInput();
+					}
+			else System.out.println("Invalid Svc Or Svc Has been Used To Vote");
+
+			}
 
 	}
